@@ -3,10 +3,10 @@
   "Statement": [
     {
       "Effect": "Allow",
-      "Principal": { "AWS": "arn:aws:iam::311051752272:root" },
+      "Principal": { "AWS": "<STORAGE_AWS_IAM_USER_ARN from DESC INTEGRATION>" },
       "Action": "sts:AssumeRole",
       "Condition": {
-        "StringEquals": { "sts:ExternalId": "0000" }
+        "StringEquals": { "sts:ExternalId": "<STORAGE_AWS_EXTERNAL_ID from DESC INTEGRATION>" }
       }
     }
   ]
