@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_songs
+    description: Cleaned song metadata, one row per song. year = 0 converted to NULL.
+    columns:
+      - name: song_id
+        description: Song identifier from the source catalogue.
+      - name: artist_id
+        description: Artist identifier.
+      - name: release_year
+        description: Release year; NULL where the source had 0 (unknown).
+      - name: duration_seconds
+        description: Song length in seconds.
+
+  - name: stg_events
+    description: Cleaned user activity events, one row per event. Blank userId converted to NULL.
+    columns:
+      - name: event_at
+        description: Event time, converted from epoch milliseconds.
+      - name: page
+        description: App page hit; 'NextSong' means a song was played.
+      - name: user_id
+        description: User identifier; NULL for logged-out visitors.
+      - name: subscription_level
+        description: free or paid at the time of the event.
+      - name: session_id
+        description: Listening session identifier.

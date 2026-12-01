@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw Sparkify JSON loaded from S3 via COPY INTO (see snowflake/setup.sql).
+    database: SPARKIFY
+    schema: RAW
+    tables:
+      - name: raw_songs
+        description: One row per song JSON file (song_data). Payload in the DATA variant column.
+      - name: raw_events
+        description: One row per user activity event (log_data). Payload in the DATA variant column.

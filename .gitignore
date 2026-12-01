@@ -1,0 +1,12 @@
+# Python
+.venv/
+__pycache__/
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# Local secrets
+*.local.json
+.env
